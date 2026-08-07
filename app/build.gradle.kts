@@ -16,7 +16,7 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "com.jcu.brainquest.HiltTestRunner"
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -61,11 +61,14 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.navigation:navigation-compose:2.7.6")
+    implementation("com.google.android.material:material:1.11.0")
 
     // Hilt
     implementation("com.google.dagger:hilt-android:2.48")
     ksp("com.google.dagger:hilt-android-compiler:2.48")
     implementation("androidx.hilt:hilt-navigation-compose:1.1.0")
+    androidTestImplementation("com.google.dagger:hilt-android-testing:2.48")
+    kspAndroidTest("com.google.dagger:hilt-android-compiler:2.48")
 
     // Room
     val roomVersion = "2.6.1"
@@ -83,9 +86,12 @@ dependencies {
     // Coroutine testing (for ViewModel unit tests)
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
 
-    // Compose UI testing (for GUI tests)
-    androidTestImplementation("androidx.compose.ui:ui-test-junit4:1.7.5")
-    debugImplementation("androidx.compose.ui:ui-test-manifest:1.7.5")
+    // Compose UI testing (for GUI tests) — versions managed by composeBom above, don't hardcode
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+
+    // Espresso — required explicitly, not pulled in reliably on its own
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
 
     // Testing
     testImplementation("junit:junit:4.13.2")
