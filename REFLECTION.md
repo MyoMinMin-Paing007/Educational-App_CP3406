@@ -1,6 +1,6 @@
 # REFLECTION.md — Self-Reflection: BrainQuest Development
 **Course:** CP3406 Assessment 3  
-**Student Name:** [Your Name]  
+**Student Name:** Myo Min Min Paing - 14744975  
 
 ## 1. Description
 BrainQuest is an interactive educational mobile application designed for primary school students (ages 7-11), focused on cognitive development through science quizzes and memory games. The project’s core objective was to translate the ethical research conducted in Assessment 2 into a functional, professional Android application. Specifically, I focused on two key ethical pillars: **Privacy by Design** and **Accessibility**. 
